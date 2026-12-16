@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="dobTerra" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#dobTerra)"/>
+  <rect x="13" y="15" width="34" height="34" rx="7" fill="#ffffff" fill-opacity="0.16" stroke="#ffedd5" stroke-width="2.4"/>
+  <path d="M13 24H47" stroke="#ffedd5" stroke-width="2.4"/>
+  <path d="M22 11V18M38 11V18" stroke="#ffedd5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="30" cy="36" r="7.5" fill="#fdfbf7" fill-opacity="0.95"/>
+  <path d="M30 31.5V36L33.5 38" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="46" r="10.5" fill="#0d9488" stroke="#ffffff" stroke-width="2.4"/>
+  <path d="M42.5 46L45 48.5L50 43" stroke="#ccfbf1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

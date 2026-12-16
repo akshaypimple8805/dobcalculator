@@ -1,0 +1,18 @@
+# DOBCalculator (https://dobcalculator.maharashtraboardsolutions.net/)
+
+> 100% client-side Gregorian DOB calculator, 1-second live age counter, Feb 29 leap-year verified age studio, and 7 specialized age & tally tools in 74 languages.
+
+## Core Tools
+- [DOB Calculator & Live Age Counter](https://dobcalculator.maharashtraboardsolutions.net/): Exact years, months, days, 1-second ticking live age counter, DD/MM/YYYY + YYYY-MM-DD + MM/DD/YYYY input, zodiac, planetary ages, and PNG age card download.
+- [Age Difference Calculator](https://dobcalculator.maharashtraboardsolutions.net/age-difference-calculator/): Compare two birth dates side by side in years, months, days, weeks, and total days.
+- [Chronological Age Calculator](https://dobcalculator.maharashtraboardsolutions.net/chronological-age-calculator/): Clinical and school testing DOB + assessment date format in Y-M-D, total months, and decimal years.
+- [Birthday Countdown](https://dobcalculator.maharashtraboardsolutions.net/birthday-countdown/): 1-second live countdown, half birthday, 10,000-day and 1B-second milestones, and 10-year weekday schedule.
+- [Birth Year Calculator](https://dobcalculator.maharashtraboardsolutions.net/birth-year-calculator/): Reverse age-to-birth-year lookup with interactive 1940 to 2025 birth year table.
+- [Exam Age Calculator](https://dobcalculator.maharashtraboardsolutions.net/exam-age-calculator/): Cutoff eligibility checker for Jan 1, Jul 1, and Aug 1 with UPSC, SSC, and NDA presets.
+- [Pet Age Calculator](https://dobcalculator.maharashtraboardsolutions.net/pet-age-calculator/): Weight-adjusted dog and cat human-years converter using AVMA/AAHA veterinary curves.
+- [Number Counter](https://dobcalculator.maharashtraboardsolutions.net/number-counter/): Multi-counter tally clicker with +1/-1/+5, Spacebar shortcuts, goal bar, optional WebAudio click, and CSV/TXT export.
+
+## Trust & Legal
+- Creator: Akshay Pimple (https://akshaypimple8805.github.io/)
+- Contact: marathijosh143@gmail.com
+- Privacy: Zero server uploads; all calculations and PNG canvas renders run strictly inside browser RAM.
