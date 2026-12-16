@@ -5,7 +5,7 @@ ABOUT_HTML = """
 <section class="dob-legal-banner">
   <h1>About DOBCalculator Studio</h1>
   <p>DOBCalculator (<code>dobcalculator.maharashtraboardsolutions.net</code>) is an independent client-side date of birth, chronological age, milestone, and tally utility built by <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a>. It solves everyday age lookups, leap-year calendar edge cases, exam cutoff checks, and pet human-year conversions directly inside browser memory without sending personal birth dates to remote servers.</p>
-  <p><strong>Creator:</strong> <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a> | <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a> &middot; <strong>Contact:</strong> <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> &middot; <strong>Last updated:</strong> December 16, 2026</p>
+  <p><strong>Creator:</strong> <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a> | <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a> &middot; <strong>Contact:</strong> <a href="mailto:kpimple234+dob@gmail.com">kpimple234+dob@gmail.com</a> &middot; <strong>Last updated:</strong> December 16, 2026</p>
 </section>
 
 <section class="dob-arch-grid">
@@ -49,7 +49,7 @@ ABOUT_HTML = """
 CONTACT_HTML = """
 <section class="dob-legal-banner">
   <h1>Contact DOBCalculator Support</h1>
-  <p>Spotted a calendar edge case, a translation improvement across any of our 74 languages, an exam cutoff suggestion, or a mobile layout issue? Email <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> anytime. We assist users globally and reply within <strong>24 to 48 hours</strong>.</p>
+  <p>Spotted a calendar edge case, a translation improvement across any of our 74 languages, an exam cutoff suggestion, or a mobile layout issue? Email <a href="mailto:kpimple234+dob@gmail.com">kpimple234+dob@gmail.com</a> anytime. We assist users globally and reply within <strong>24 to 48 hours</strong>.</p>
   <p><strong>Last updated:</strong> December 16, 2026</p>
 </section>
 
@@ -88,7 +88,7 @@ CONTACT_HTML = """
       <li><strong>Date Format Order:</strong> Whether DD/MM or MM/DD was active.</li>
       <li><strong>Device &amp; Browser:</strong> Example: Android Chrome, iPhone Safari, or Windows Edge.</li>
     </ul>
-    <p><strong>Support Email:</strong> <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a></p>
+    <p><strong>Support Email:</strong> <a href="mailto:kpimple234+dob@gmail.com">kpimple234+dob@gmail.com</a></p>
     <button id="btn-copy-email" class="btn-secondary" type="button">Copy Support Email</button>
     <p id="copy-email-status" aria-live="polite" style="margin-top:8px;font-size:0.86rem;color:var(--teal);"></p>
   </section>
@@ -112,7 +112,7 @@ PRIVACY_HTML = """
   </div>
   <div class="dob-right-tile">
     <h2>COPPA Children's Privacy</h2>
-    <p>DOBCalculator is a general calendar and math utility not directed to children under age 13 and does not knowingly collect personal information from children under 13. Guardians may email <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a>.</p>
+    <p>DOBCalculator is a general calendar and math utility not directed to children under age 13 and does not knowingly collect personal information from children under 13. Guardians may email <a href="mailto:kpimple234+dob@gmail.com">kpimple234+dob@gmail.com</a>.</p>
   </div>
 </section>
 
@@ -198,7 +198,7 @@ TERMS_HTML = """
   <h2>Data Ownership, Liability &amp; Governing Law</h2>
   <p><strong>No Server Retention:</strong> All dates, ages, and counters entered in DOBCalculator remain strictly on your device. We assert no ownership over your exported PNG cards or CSV logs.</p>
   <p><strong>Limitation of Liability:</strong> To the maximum extent permitted by applicable law, DOBCalculator and its creator (<a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a>) shall not be liable for any indirect, incidental, or consequential damages, missed exam applications, or decisions made from using these calculations.</p>
-  <p><strong>Governing Law:</strong> These Terms &amp; Conditions are governed by and construed under the <strong>laws of India</strong>, without regard to conflict-of-law principles. For questions, contact <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a>.</p>
+  <p><strong>Governing Law:</strong> These Terms &amp; Conditions are governed by and construed under the <strong>laws of India</strong>, without regard to conflict-of-law principles. For questions, contact <a href="mailto:kpimple234+dob@gmail.com">kpimple234+dob@gmail.com</a>.</p>
 </section>
 """
 
@@ -212,7 +212,7 @@ LEGAL_PAGES = {
     "contact": {
         "slug": "contact",
         "title": "Contact DOBCalculator: Support & Feedback",
-        "description": "Reach DOBCalculator support at marathijosh143@gmail.com for date calculation bug reports, exam cutoff feedback, or translation improvements within 24 to 48 hours.",
+        "description": "Reach DOBCalculator support at kpimple234+dob@gmail.com for date calculation bug reports, exam cutoff feedback, or translation improvements within 24 to 48 hours.",
         "body": CONTACT_HTML,
     },
     "privacy-policy": {
