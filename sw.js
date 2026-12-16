@@ -1,9 +1,9 @@
-const CACHE_NAME = "dobcalc-c4d6378f";
+const CACHE_NAME = "dobcalc-87c2b940";
 const PRECACHE = [
   "/",
-  "/styles.css?v=c4d6378f",
-  "/assets/js/dob-engine.js?v=c4d6378f",
-  "/assets/js/dob-ui.js?v=c4d6378f",
+  "/styles.css?v=87c2b940",
+  "/assets/js/dob-engine.js?v=87c2b940",
+  "/assets/js/dob-ui.js?v=87c2b940",
   "/manifest.webmanifest"
 ];
 
