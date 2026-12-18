@@ -663,6 +663,7 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .kpi-val {
@@ -673,6 +674,7 @@ textarea {
   line-height: 1.15;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .kpi-card.is-primary .kpi-val {
@@ -1240,6 +1242,11 @@ tr:last-child td {
 
   .age-kpi-grid {
     gap: 6px;
+  }
+
+  [data-page-mode="ifborn"] .age-kpi-grid,
+  [data-page-mode="birthyear"] .age-kpi-grid {
+    grid-template-columns: 1fr;
   }
 
   .kpi-card {
