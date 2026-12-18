@@ -522,6 +522,7 @@ def birthyear_shell_html(t):
 
       <div class="action-bar">
         <button id="btn-copy-summary" class="btn-primary" type="button">{esc(t['btn_copy_summary'])}</button>
+        <a class="btn-secondary" href="/if-i-was-born/">If I Was Born in YYYY &rarr; Age</a>
         <div style="min-width:220px;flex:1;max-width:340px;">
           <input id="by-table-filter" class="studio-input" type="search" placeholder="Filter Born in YYYY table (e.g. 1995 or Millennial)" aria-label="Filter birth year table">
         </div>
@@ -532,6 +533,96 @@ def birthyear_shell_html(t):
           <thead><tr><th>Birth Year</th><th>Current Age</th><th>Generation</th><th>Chinese Zodiac</th></tr></thead>
           <tbody id="by-table-tbody"></tbody>
         </table>
+      </div>
+    </section>"""
+
+
+def ifborn_shell_html(t):
+    return f"""    <section id="tool-shell" aria-label="If I Was Born Age Lookup">
+      <div class="studio-options-grid">
+        <div>
+          <label class="field-label" for="ifb-year-input">Birth Year (YYYY)</label>
+          <input id="ifb-year-input" class="studio-input" type="number" min="1900" max="2026" placeholder="e.g. 1972 or 2005">
+        </div>
+        <div>
+          <label class="field-label" for="ifb-month-select">Birth Month (Optional)</label>
+          <select id="ifb-month-select" class="studio-select">
+            <option value="all" selected>Any Month (Show Exact Age Range)</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="ifb-ref-year-input">Check Age In Year</label>
+          <input id="ifb-ref-year-input" class="studio-input" type="number" min="1900" max="2200" value="2026">
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill-label">Popular Birth Years:</span>
+        <div class="pill-group">
+          <button class="pill-btn" type="button" data-ifb-preset="1960">Born 1960</button>
+          <button class="pill-btn" type="button" data-ifb-preset="1972">Born 1972</button>
+          <button class="pill-btn" type="button" data-ifb-preset="1990">Born 1990</button>
+          <button class="pill-btn" type="button" data-ifb-preset="1995">Born 1995</button>
+          <button class="pill-btn" type="button" data-ifb-preset="2000">Born 2000</button>
+          <button class="pill-btn" type="button" data-ifb-preset="2005">Born 2005</button>
+          <button class="pill-btn" type="button" data-ifb-preset="2010">Born 2010</button>
+        </div>
+      </div>
+
+      <div class="age-hero-card">
+        <div class="age-kpi-grid">
+          <div class="kpi-card is-primary"><span class="kpi-label">Age If Born In Year</span><span id="ifb-age-out" class="kpi-val">-</span></div>
+          <div class="kpi-card"><span class="kpi-label">Generation Cohort</span><span id="ifb-gen-out" class="kpi-val" style="font-size:1.05rem;">-</span></div>
+          <div class="kpi-card"><span class="kpi-label">Chinese Zodiac</span><span id="ifb-zodiac-out" class="kpi-val" style="font-size:1.05rem;">-</span></div>
+        </div>
+        <div class="live-counter-bar">
+          <span class="live-counter-label">Exact Answer</span>
+          <span id="ifb-milestones-out">Enter any birth year above or tap a quick year button to see exact age &amp; milestones.</span>
+        </div>
+        <div class="stats-mini-grid" style="margin-top:10px;">
+          <div class="stat-item"><span class="stat-item-k">Turned / Turns 18</span><span id="ifb-retire-18" class="stat-item-v">-</span></div>
+          <div class="stat-item"><span class="stat-item-k">Early Social Security</span><span id="ifb-retire-62" class="stat-item-v">-</span></div>
+          <div class="stat-item"><span class="stat-item-k">Full Retirement (FRA)</span><span id="ifb-retire-fra" class="stat-item-v">-</span></div>
+          <div class="stat-item"><span class="stat-item-k">RMD Age Rule</span><span id="ifb-retire-rmd" class="stat-item-v">-</span></div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-group">
+          <button id="btn-copy-summary" class="btn-primary" type="button">{esc(t['btn_copy_summary'])}</button>
+          <a class="btn-secondary" href="/birth-year-calculator/">Age &rarr; Birth Year Tool</a>
+          <button id="btn-reset-all" class="btn-ghost" type="button">{esc(t['btn_reset'])}</button>
+        </div>
+        <div style="min-width:220px;flex:1;max-width:340px;">
+          <input id="ifb-table-filter" class="studio-input" type="search" placeholder="Filter 1940 to 2025 (e.g. 1972 or Gen X)" aria-label="Filter born in year lookup table">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:12px;">
+        <div class="table-wrap" style="max-height:330px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>Birth Month</th><th>Exact Age Today</th><th>Birthday Status</th></tr></thead>
+            <tbody id="ifb-month-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="max-height:330px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>Birth Year</th><th>Age Range</th><th>Generation</th><th>Full Retirement Age</th></tr></thead>
+            <tbody id="ifb-table-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>"""
 
@@ -757,6 +848,16 @@ def faq_section_html(h2, faqs):
     </section>"""
 
 
+def if_born_card_html(code, t):
+    if code != "en":
+        return ""
+    return f"""
+      <a class="split-card" href="/if-i-was-born/">
+        <div><h3>If I Was Born in YYYY</h3><p>Check how old you are today for any birth year, month, generation, or retirement milestone.</p></div>
+        <span class="split-card-cta">{esc(t['card_open'])} &rarr;</span>
+      </a>"""
+
+
 def render_home_or_locale(code, dir_attr, t):
     page_url = f"{BASE}/" if code == "en" else f"{BASE}/{code}/"
     faqs = [(t[f"q{i}"], t[f"a{i}"]) for i in range(1, 11)]
@@ -817,7 +918,7 @@ def render_home_or_locale(code, dir_attr, t):
       <a class="split-card" href="/number-counter/">
         <div><h3>{esc(t['nav_tally'])}</h3><p>{esc(t['card_tally_p'])}</p></div>
         <span class="split-card-cta">{esc(t['card_open'])} &rarr;</span>
-      </a>
+      </a>{if_born_card_html(code, t)}
     </section>
 
     <article class="article-wrap">
@@ -892,6 +993,8 @@ def render_split_page(spec, en_t):
         shell = difference_shell_html(en_t)
     elif page_mode == "birthyear":
         shell = birthyear_shell_html(en_t)
+    elif page_mode == "ifborn":
+        shell = ifborn_shell_html(en_t)
     elif page_mode == "pet":
         shell = pet_shell_html(en_t)
     elif page_mode == "tally":
@@ -939,7 +1042,7 @@ def render_split_page(spec, en_t):
 {chr(10).join(sections_html)}
     </article>
 
-{faq_section_html(f"Frequently Asked Questions: {en_t[spec['nav_key']]}", spec['faqs'])}
+{faq_section_html(spec.get('faq_h2') or f"Frequently Asked Questions: {en_t[spec['nav_key']]}", spec['faqs'])}
 {mobile_sticky_and_toast(en_t)}
   </main>
 {footer_html(en_t)}
@@ -1160,6 +1263,7 @@ def render_root_infra(urls):
 - [Chronological Age Calculator]({BASE}/chronological-age-calculator/): Clinical and school testing DOB + assessment date format in Y-M-D, total months, and decimal years.
 - [Birthday Countdown]({BASE}/birthday-countdown/): 1-second live countdown, half birthday, 10,000-day and 1B-second milestones, and 10-year weekday schedule.
 - [Birth Year Calculator]({BASE}/birth-year-calculator/): Reverse age-to-birth-year lookup with interactive 1940 to 2025 birth year table.
+- [How Old Am I If I Was Born in YYYY?]({BASE}/if-i-was-born/): Instant birth-year-to-age lookup with month-by-month status and SSA/Medicare/RMD retirement milestones.
 - [Exam Age Calculator]({BASE}/exam-age-calculator/): Cutoff eligibility checker for Jan 1, Jul 1, and Aug 1 with UPSC, SSC, and NDA presets.
 - [Pet Age Calculator]({BASE}/pet-age-calculator/): Weight-adjusted dog and cat human-years converter using AVMA/AAHA veterinary curves.
 - [Number Counter]({BASE}/number-counter/): Multi-counter tally clicker with +1/-1/+5, Spacebar shortcuts, goal bar, optional WebAudio click, and CSV/TXT export.

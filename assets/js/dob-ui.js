@@ -120,6 +120,7 @@
     var targetId = "dob-text-input";
     if (mode === "difference") targetId = "diff-dob-a-text";
     else if (mode === "birthyear") targetId = "by-age-input";
+    else if (mode === "ifborn") targetId = "ifb-year-input";
     else if (mode === "pet") targetId = "pet-years";
     else if (mode === "tally") targetId = "btn-tally-plus1";
 
@@ -991,6 +992,181 @@
     updateBirthYear();
   }
 
+  /* If I Was Born Mode */
+  function initIfBorn(Engine) {
+    var yearInput = document.getElementById("ifb-year-input");
+    var refYearInput = document.getElementById("ifb-ref-year-input");
+    var monthSelect = document.getElementById("ifb-month-select");
+    var filterInput = document.getElementById("ifb-table-filter");
+    var monthTbody = document.getElementById("ifb-month-tbody");
+    var yearTbody = document.getElementById("ifb-table-tbody");
+    var lastIfb = null;
+
+    if (refYearInput && !refYearInput.value) {
+      refYearInput.value = String(new Date().getFullYear());
+    }
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var qYr = params.get("year");
+      if (qYr && /^\d{4}$/.test(qYr) && yearInput) {
+        yearInput.value = qYr;
+      }
+    } catch (e) {}
+
+    function renderPopularYearsTable(refY) {
+      if (!yearTbody) return;
+      var rows = Engine.buildBirthYearTable(refY, 1940).reverse();
+      var q = ((filterInput && filterInput.value) || "").trim().toLowerCase();
+      var htmlRows = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r.year > 2025) continue;
+        var mInfo = Engine.calculateAgeIfBornIn(r.year, refY + "-" + pad2(new Date().getMonth() + 1) + "-" + pad2(new Date().getDate()));
+        var rangeTxt = mInfo.ok ? mInfo.ageRangeLabel : r.ageLabel;
+        var retireTxt = mInfo.ok ? (mInfo.milestones.fraLabel + " (" + mInfo.milestones.fraExactWindow + ")") : "-";
+        var hay = (r.year + " " + rangeTxt + " " + r.generation + " " + r.chineseZodiac + " " + retireTxt).toLowerCase();
+        if (q && hay.indexOf(q) === -1) continue;
+        htmlRows.push(
+          '<tr data-born-year="' + r.year + '" style="cursor:pointer;">' +
+          "<td><strong>Born in " + r.year + "</strong></td>" +
+          "<td>" + rangeTxt + "</td>" +
+          "<td>" + r.generation + "</td>" +
+          "<td>" + retireTxt + "</td>" +
+          "</tr>"
+        );
+      }
+      yearTbody.innerHTML = htmlRows.join("");
+    }
+
+    function updateIfBorn() {
+      var rawYr = yearInput ? yearInput.value.trim() : "";
+      var refY = parseInt((refYearInput && refYearInput.value) || "", 10) || new Date().getFullYear();
+      var todayObj = new Date();
+      var refIso = refY + "-" + pad2(todayObj.getMonth() + 1) + "-" + pad2(todayObj.getDate());
+      var selMonth = monthSelect ? monthSelect.value : "all";
+
+      renderPopularYearsTable(refY);
+
+      if (!rawYr) {
+        lastIfb = null;
+        setText("ifb-age-out", "-");
+        setText("ifb-gen-out", "-");
+        setText("ifb-zodiac-out", "-");
+        setText("ifb-milestones-out", "Enter any birth year above or tap a quick year button to see exact age & milestones.");
+        setText("ifb-retire-18", "-");
+        setText("ifb-retire-62", "-");
+        setText("ifb-retire-fra", "-");
+        setText("ifb-retire-rmd", "-");
+        setText("sticky-info", "Enter birth year above");
+        if (monthTbody) {
+          monthTbody.innerHTML = '<tr><td colspan="3">Enter a birth year above to preview all 12 birth months.</td></tr>';
+        }
+        return;
+      }
+
+      var res = Engine.calculateAgeIfBornIn(Number(rawYr), refIso, selMonth === "all" ? "" : Number(selMonth));
+      if (!res.ok) {
+        lastIfb = null;
+        setText("ifb-age-out", "Err");
+        setText("ifb-milestones-out", res.error);
+        return;
+      }
+
+      lastIfb = res;
+      var displayAge = res.selectedMonthName
+        ? res.selectedMonthAgeText
+        : res.ageRangeLabel;
+      setText("ifb-age-out", displayAge);
+      setText("ifb-gen-out", res.generation.name);
+      setText("ifb-zodiac-out", res.chineseZodiac.label + (res.isLeapYear ? " (Leap Yr)" : ""));
+
+      var ms = res.milestones;
+      var summaryLine = res.selectedMonthName
+        ? ("Born in " + res.selectedMonthName + " " + res.birthYear + ": " + res.selectedMonthAgeText + " as of " + res.refDate.iso + " | Turning " + res.turningYearAge + " in " + res.refDate.year + ".")
+        : ("Born in " + res.birthYear + ": " + res.ageRangeLabel + " on " + res.refDate.iso + " (" + res.youngerAge + " if birthday is still ahead, " + res.olderAge + " if already passed).");
+      setText("ifb-milestones-out", summaryLine);
+
+      setText("ifb-retire-18", String(ms.adult18Year) + " (Age 18)");
+      setText("ifb-retire-62", String(ms.earlyRetire62Year) + " (Age 62)");
+      setText("ifb-retire-fra", ms.fraLabel + " (" + ms.fraExactWindow + ")");
+      setText("ifb-retire-rmd", "Age " + ms.rmdAge + " (" + ms.rmdYear + ")");
+      setText("sticky-info", "Born " + res.birthYear + ": " + displayAge);
+
+      if (monthTbody) {
+        var mRows = [];
+        for (var j = 0; j < res.monthlyBreakdown.length; j++) {
+          var row = res.monthlyBreakdown[j];
+          var badge = row.status === "passed"
+            ? "Birthday passed"
+            : (row.status === "birthday-month" ? "Birthday month" : "Birthday upcoming");
+          var hl = res.selectedMonth === row.month ? ' style="background:var(--accent-soft);font-weight:700;"' : "";
+          mRows.push(
+            "<tr" + hl + ">" +
+            "<td><strong>" + row.monthName + " " + res.birthYear + "</strong></td>" +
+            "<td>" + row.ageText + "</td>" +
+            "<td>" + badge + "</td>" +
+            "</tr>"
+          );
+        }
+        monthTbody.innerHTML = mRows.join("");
+      }
+    }
+
+    if (yearInput) yearInput.addEventListener("input", updateIfBorn);
+    if (refYearInput) refYearInput.addEventListener("input", updateIfBorn);
+    if (monthSelect) monthSelect.addEventListener("change", updateIfBorn);
+    if (filterInput) filterInput.addEventListener("input", function () {
+      var refY = parseInt((refYearInput && refYearInput.value) || "", 10) || new Date().getFullYear();
+      renderPopularYearsTable(refY);
+    });
+
+    var quickBtns = document.querySelectorAll("[data-ifb-preset]");
+    for (var k = 0; k < quickBtns.length; k++) {
+      quickBtns[k].addEventListener("click", function () {
+        if (yearInput) {
+          yearInput.value = this.getAttribute("data-ifb-preset");
+          updateIfBorn();
+        }
+      });
+    }
+
+    if (yearTbody) {
+      yearTbody.addEventListener("click", function (e) {
+        var trEl = e.target.closest("tr[data-born-year]");
+        if (trEl && yearInput) {
+          yearInput.value = trEl.getAttribute("data-born-year");
+          updateIfBorn();
+          focusToolWorkspace();
+        }
+      });
+    }
+
+    var resetBtn = document.getElementById("btn-reset-all");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (yearInput) yearInput.value = "";
+        if (monthSelect) monthSelect.value = "all";
+        updateIfBorn();
+        showToast("Birth year cleared.");
+      });
+    }
+
+    var copyBtn = document.getElementById("btn-copy-summary");
+    var stickyCopy = document.getElementById("sticky-copy-btn");
+    function copyIfb() {
+      if (!lastIfb) { showToast("Enter a birth year first.", true); return; }
+      copyTextToClipboard(
+        "Born in " + lastIfb.birthYear + " -> " + lastIfb.ageRangeLabel +
+        " (as of " + lastIfb.refDate.iso + ", " + lastIfb.generation.name + ", " +
+        lastIfb.chineseZodiac.label + ", Full Retirement Age: " + lastIfb.milestones.fraLabel + ")"
+      );
+    }
+    if (copyBtn) copyBtn.addEventListener("click", copyIfb);
+    if (stickyCopy) stickyCopy.addEventListener("click", copyIfb);
+
+    updateIfBorn();
+  }
+
   /* Pet Age Mode */
   function initPet(Engine) {
     var species = "dog";
@@ -1348,6 +1524,7 @@
 
     if (pageMode === "difference") initDifference(Engine);
     else if (pageMode === "birthyear") initBirthYear(Engine);
+    else if (pageMode === "ifborn") initIfBorn(Engine);
     else if (pageMode === "pet") initPet(Engine);
     else if (pageMode === "tally") initTally(Engine);
     else initDobStudio(Engine, pageMode);

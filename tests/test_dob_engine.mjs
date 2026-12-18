@@ -348,3 +348,38 @@ test('stepTallyCounter handles stepping, bounds clamping, and floating steps cle
 
   assert.equal(DOBCalcEngine.stepTallyCounter(5, 1, 10, 2).ok, false);
 });
+
+test('calculateAgeIfBornIn computes exact age range, monthly grid, and SSA/RMD milestones', () => {
+  const born1972 = DOBCalcEngine.calculateAgeIfBornIn(1972, '2026-12-18');
+  assert.equal(born1972.ok, true);
+  assert.equal(born1972.youngerAge, 53);
+  assert.equal(born1972.olderAge, 54);
+  assert.equal(born1972.ageRangeLabel, '53 or 54 years old');
+  assert.equal(born1972.isLeapYear, true);
+  assert.equal(born1972.generation.name, 'Generation X');
+  assert.equal(born1972.chineseZodiac.label, 'Water Rat');
+  assert.equal(born1972.milestones.earlyRetire62Year, 2034);
+  assert.equal(born1972.milestones.medicare65Year, 2037);
+  assert.equal(born1972.milestones.fraYears, 67);
+  assert.equal(born1972.milestones.rmdAge, 75);
+  assert.equal(born1972.milestones.rmdYear, 2047);
+  assert.equal(born1972.monthlyBreakdown.length, 12);
+  assert.equal(born1972.monthlyBreakdown[0].ageText, '54 years');
+  assert.equal(born1972.monthlyBreakdown[11].ageText, '53 or 54 years');
+
+  const born1955 = DOBCalcEngine.calculateAgeIfBornIn(1955, '2026-12-18', 5);
+  assert.equal(born1955.ok, true);
+  assert.equal(born1955.selectedMonthName, 'May');
+  assert.equal(born1955.selectedMonthAgeText, '71 years');
+  assert.equal(born1955.milestones.fraLabel, '66 yrs, 2 mos');
+  assert.equal(born1955.milestones.rmdAge, 73);
+
+  const born2005 = DOBCalcEngine.calculateAgeIfBornIn(2005, '2026-12-18');
+  assert.equal(born2005.ageRangeLabel, '20 or 21 years old');
+  assert.equal(born2005.generation.name, 'Generation Z');
+
+  assert.equal(DOBCalcEngine.calculateAgeIfBornIn(1899, '2026-12-18').ok, false);
+  assert.equal(DOBCalcEngine.calculateAgeIfBornIn(2028, '2026-12-18').ok, false);
+  assertNoForbiddenDashes(born1972);
+  assertNoForbiddenDashes(born1955);
+});

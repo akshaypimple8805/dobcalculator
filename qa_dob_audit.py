@@ -64,6 +64,13 @@ SPLIT_MODES = {
         "btn-passed-yes", "btn-passed-no", "by-year-out", "by-window-out",
         "by-table-filter", "by-table-tbody", "mobile-sticky-bar", "toast",
     ]),
+    "if-i-was-born": ("ifborn", SHARED_IDS + [
+        "main-content", "tool-shell", "ifb-year-input", "ifb-month-select",
+        "ifb-ref-year-input", "ifb-age-out", "ifb-gen-out", "ifb-zodiac-out",
+        "ifb-milestones-out", "ifb-retire-18", "ifb-retire-62", "ifb-retire-fra",
+        "ifb-retire-rmd", "ifb-month-tbody", "ifb-table-filter", "ifb-table-tbody",
+        "btn-copy-summary", "btn-reset-all", "mobile-sticky-bar", "toast",
+    ]),
     "exam-age-calculator": ("exam", HOME_REQUIRED_IDS + [
         "exam-cutoff-input", "exam-min-years", "exam-max-years",
         "exam-verdict-card", "exam-verdict-badge", "exam-verdict-text",

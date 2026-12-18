@@ -267,6 +267,80 @@ SPLIT_PAGES = {
             ("Is any personal lookup data saved on a server?", "No. All reverse age and birth-year calculations execute 100% locally in your browser.")
         ]
     },
+    "if-i-was-born": {
+        "slug": "if-i-was-born",
+        "nav_key": "nav_birthyear",
+        "faq_h2": "Frequently Asked Questions: How Old Am I If I Was Born in YYYY",
+        "page_mode": "ifborn",
+        "title": "If I Was Born in YYYY: How Old Am I Today? (1940 to 2026)",
+        "description": "Find out how old am I if I was born in 1972, 1990, 1995, 2000, or 2005. Check your exact age by birth month plus generation, zodiac, Social Security, and RMD retirement milestones.",
+        "h1": "How Old Am I If I Was Born in Any Year?",
+        "subtitle": "Enter any birth year or pick your birth month to see your exact current age, 12-month age breakdown, generation, and retirement milestones.",
+        "howto_h2": "How to Check Your Age If You Were Born in a Specific Year",
+        "step1_t": "1. Enter Your Birth Year or Tap a Quick Year",
+        "step1_p": "Type any four-digit birth year such as 1972, 1995, or 2005, or tap a popular year pill like Born 1960 or Born 2000.",
+        "step2_t": "2. Narrow Down With Optional Birth Month",
+        "step2_p": "Leave Birth Month on Any Month for both before-birthday and after-birthday ages, or pick January through December for month-specific precision.",
+        "step3_t": "3. Review 12-Month Grid & Retirement Milestones",
+        "step3_p": "Inspect exact age status for every birth month, Full Retirement Age (FRA), Early Social Security at 62, RMD year, generation, and Chinese Zodiac.",
+        "intro_p": "Searches like how old am i if i was born in 1972, 1990, 2000, or 2005 happen millions of times a year when people check resumes, class reunions, retirement dates, or generational debates. Because calendar dates shift every day of the year, knowing only the birth year always yields two possible exact ages depending on whether this year's birthday has arrived yet. Our interactive If I Was Born hub answers every 1940 to 2025 birth year in one clean dashboard alongside a 12-month breakdown and official retirement rules.",
+        "sections": [
+            {
+                "h2": "Popular Birth Years: Current Age Today, Generation, and Zodiac",
+                "paragraphs": [
+                    "People asking how old am i if i was born in a milestone year such as 1972, 1980, 1995, or 2005 want an immediate answer without scrolling across dozens of separate web pages. Subtracting your birth year from the current calendar year tells you the age you reach on your birthday this year, while one year less applies beforehand.",
+                    "Browse the highest-requested birth years in 2026 below, or click any row in the searchable studio table above to calculate exact age milestones for any year between 1900 and today."
+                ],
+                "table": {
+                    "headers": ["If You Were Born In", "Age in 2026 (Before / After Birthday)", "Generation Cohort", "Chinese Zodiac", "Turning 65 / Retirement"],
+                    "rows": [
+                        ["1955", "70 or 71 years old", "Baby Boomer", "Wood Goat", "66y 2m Full Retirement (2021 to 2022)"],
+                        ["1960", "65 or 66 years old", "Baby Boomer", "Metal Rat", "67 Full Retirement (2027), RMD 75 (2035)"],
+                        ["1965", "60 or 61 years old", "Generation X", "Wood Snake", "67 Full Retirement (2032), RMD 75 (2040)"],
+                        ["1972", "53 or 54 years old", "Generation X", "Water Rat", "Early 62 (2034), Full 67 (2039)"],
+                        ["1980", "45 or 46 years old", "Generation X", "Metal Monkey", "Early 62 (2042), Full 67 (2047)"],
+                        ["1990", "35 or 36 years old", "Millennial", "Metal Horse", "Early 62 (2052), Full 67 (2057)"],
+                        ["1995", "30 or 31 years old", "Millennial", "Wood Pig", "Early 62 (2057), Full 67 (2062)"],
+                        ["2000", "25 or 26 years old", "Generation Z", "Metal Dragon", "Leap Year, Full 67 (2067)"],
+                        ["2005", "20 or 21 years old", "Generation Z", "Wood Rooster", "Adult 18 (2023), 21 (2026)"],
+                        ["2010", "15 or 16 years old", "Generation Z", "Metal Tiger", "Adult 18 (2028), Half-Century 50 (2060)"]
+                    ]
+                }
+            },
+            {
+                "h2": "Why If I Was Born in a Year Always Has Two Possible Ages",
+                "paragraphs": [
+                    "Two people born in the same calendar year rarely share the same chronological age for the entire year. Unless you were born on January 1 or the calendar currently sits on December 31, everyone born in a given year has either already celebrated their birthday this year or still has it ahead.",
+                    "For example, if I was born in 1972, I am 54 years old today only if my birthday falls on or before today's date in 2026. Someone born later in 1972 remains 53 years old until their birth month and day arrive. Selecting a Birth Month above narrows that window immediately, and switching to our main DOB Calculator on the home studio pinpoints exact years, months, days, and live ticking seconds."
+                ]
+            },
+            {
+                "h2": "Retirement, Social Security FRA, Medicare, and RMD Ages by Birth Year",
+                "paragraphs": [
+                    "Many visitors checking born in 1955, 1960, 1965, or 1970 age queries are actually verifying when they reach Medicare eligibility, Early Social Security benefits at 62, US Social Security Full Retirement Age (FRA), or Required Minimum Distribution (RMD) milestones under federal rules.",
+                    "Notice the gradual phase-in between 1954 and 1960: workers born in 1954 or earlier reached full retirement at age 66, whereas each year from 1955 through 1959 adds two months until everyone born in 1960 or later reaches full retirement at age 67. Under updated RMD schedules, individuals born between 1951 and 1959 begin RMDs at age 73, while anyone born in 1960 or later reaches RMD age at 75."
+                ]
+            },
+            {
+                "h2": "Birth Year Lookups Across Generations, School Grades, and Reverse Age Checks",
+                "paragraphs": [
+                    "Beyond retirement milestones, knowing exact age by birth year settles everyday questions for sports leagues, driving permits at 16 or 18, alcohol purchasing age at 21, and generational cutoffs. Our studio links directly to every companion tool you might need next without leaving the workspace.",
+                    "If you already know someone's current integer age and want to work backward instead, open our reverse Birth Year Calculator. Need an exact day-level age on an official form cutoff such as January 1, July 1, or August 1? Switch straight to our Exam Age Calculator or main DOB Studio for exact DD/MM/YYYY and YYYY-MM-DD verification.",
+                    "Every calculation inside this hub executes locally in browser RAM using zero external API requests, keeping your family dates and planning checks completely private on both desktop and mobile devices."
+                ]
+            }
+        ],
+        "faqs": [
+            ("How old am I if I was born in 1972?", "In 2026, anyone born in 1972 is 54 years old if their birthday has already passed this year, or 53 years old if their birthday is later in 2026."),
+            ("How old am I if I was born in 2000?", "In 2026, people born in 2000 are 26 years old after their birthday or 25 years old before it. 2000 was also a leap year."),
+            ("How old am I if I was born in 2005?", "In 2026, someone born in 2005 turns 21 years old, making them 21 after their birthday or 20 before it."),
+            ("Why does entering only a birth year show two ages?", "Because exact age depends on whether your birth month and day fall before or after today's calendar date."),
+            ("How can I narrow down to a single exact age on this page?", "Choose your Birth Month from the dropdown above, or enter your full birth day on the main DOB Calculator for years, months, days, and live seconds."),
+            ("What is my Full Retirement Age if I was born in 1960 or later?", "Under US Social Security schedules, anyone born in 1960 or later has a Full Retirement Age (FRA) of 67 years, with early benefits possible starting at 62."),
+            ("What birth years have an RMD age of 73 vs 75?", "Birth years 1951 through 1959 begin Required Minimum Distributions at age 73, while 1960 and later move to age 75 under current rules."),
+            ("Does this page track or store the birth year I search?", "No. All age ranges, monthly tables, and retirement milestone calculations run 100% locally in your browser.")
+        ]
+    },
     "exam-age-calculator": {
         "slug": "exam-age-calculator",
         "nav_key": "nav_exam",

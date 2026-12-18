@@ -880,6 +880,126 @@
     return rows;
   }
 
+  function getRetirementMilestones(birthYear) {
+    var fraYears = 67;
+    var fraMonths = 0;
+    if (birthYear <= 1937) {
+      fraYears = 65;
+    } else if (birthYear <= 1942) {
+      fraYears = 65;
+      fraMonths = (birthYear - 1937) * 2;
+    } else if (birthYear <= 1954) {
+      fraYears = 66;
+    } else if (birthYear <= 1959) {
+      fraYears = 66;
+      fraMonths = (birthYear - 1954) * 2;
+    } else {
+      fraYears = 67;
+    }
+
+    var fraLabel = fraMonths > 0
+      ? (fraYears + ' yrs, ' + fraMonths + ' mos')
+      : (fraYears + ' years');
+    var rmdAge = birthYear <= 1950 ? 72 : (birthYear <= 1959 ? 73 : 75);
+
+    return {
+      adult18Year: birthYear + 18,
+      milestone21Year: birthYear + 21,
+      halfCentury50Year: birthYear + 50,
+      earlyRetire62Year: birthYear + 62,
+      medicare65Year: birthYear + 65,
+      fraYears: fraYears,
+      fraMonths: fraMonths,
+      fraLabel: fraLabel,
+      fraYear: birthYear + fraYears + (fraMonths >= 6 ? 1 : 0),
+      fraExactWindow: fraMonths > 0 ? ((birthYear + fraYears) + ' to ' + (birthYear + fraYears + 1)) : String(birthYear + fraYears),
+      rmdAge: rmdAge,
+      rmdYear: birthYear + rmdAge
+    };
+  }
+
+  function calculateAgeIfBornIn(birthYearInput, refDateInput, birthMonth) {
+    var yr = Number(birthYearInput);
+    var ref = (refDateInput !== undefined && refDateInput !== null && refDateInput !== '')
+      ? parseFlexibleDate(refDateInput, 'dmy')
+      : dateFromJsDate(new Date());
+
+    if (!ref.ok) {
+      return { ok: false, error: ref.error };
+    }
+    if (!Number.isInteger(yr) || yr < 1900 || yr > ref.year) {
+      return { ok: false, error: 'Please enter a valid birth year between 1900 and ' + ref.year + '.' };
+    }
+
+    var olderAge = ref.year - yr;
+    var youngerAge = Math.max(0, olderAge - 1);
+    var ageRangeLabel = olderAge === 0
+      ? '0 years old'
+      : (youngerAge + ' or ' + olderAge + ' years old');
+
+    var selectedMonth = null;
+    if (birthMonth !== undefined && birthMonth !== null && birthMonth !== '' && birthMonth !== 'all') {
+      var mNum = Number(birthMonth);
+      if (Number.isInteger(mNum) && mNum >= 1 && mNum <= 12) {
+        selectedMonth = mNum;
+      }
+    }
+
+    var monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    var monthlyBreakdown = [];
+    for (var m = 1; m <= 12; m += 1) {
+      var sampleStart = { year: yr, month: m, day: 1 };
+      var sampleEndDay = daysInMonth(yr, m);
+      var sampleEnd = { year: yr, month: m, day: sampleEndDay };
+      var maxInMonth = compareDates(sampleStart, ref) <= 0 ? calculateAge(sampleStart, ref) : null;
+      var minInMonth = compareDates(sampleEnd, ref) <= 0 ? calculateAge(sampleEnd, ref) : null;
+
+      var monthRangeText = 'Not born yet on ' + ref.iso;
+      var status = 'upcoming';
+      if (maxInMonth && maxInMonth.ok && minInMonth && minInMonth.ok) {
+        monthRangeText = minInMonth.years === maxInMonth.years
+          ? formatUnit(maxInMonth.years, 'year', 'years')
+          : (minInMonth.years + ' or ' + maxInMonth.years + ' years');
+        status = ref.month > m ? 'passed' : (ref.month < m ? 'later' : 'birthday-month');
+      } else if (maxInMonth && maxInMonth.ok) {
+        monthRangeText = formatUnit(maxInMonth.years, 'year', 'years');
+        status = 'birthday-month';
+      }
+
+      monthlyBreakdown.push({
+        month: m,
+        monthName: monthNames[m - 1],
+        ageText: monthRangeText,
+        minAge: minInMonth && minInMonth.ok ? minInMonth.years : null,
+        maxAge: maxInMonth && maxInMonth.ok ? maxInMonth.years : null,
+        status: status
+      });
+    }
+
+    var activeMonthEntry = selectedMonth ? monthlyBreakdown[selectedMonth - 1] : null;
+
+    return {
+      ok: true,
+      birthYear: yr,
+      refDate: ref,
+      isLeapYear: isLeapYear(yr),
+      youngerAge: youngerAge,
+      olderAge: olderAge,
+      ageRangeLabel: ageRangeLabel,
+      turningYearAge: olderAge,
+      selectedMonth: selectedMonth,
+      selectedMonthName: activeMonthEntry ? activeMonthEntry.monthName : null,
+      selectedMonthAgeText: activeMonthEntry ? activeMonthEntry.ageText : null,
+      generation: getGeneration(yr),
+      chineseZodiac: getChineseZodiac(yr),
+      milestones: getRetirementMilestones(yr),
+      monthlyBreakdown: monthlyBreakdown
+    };
+  }
+
   function subtractYearsFromDate(dateObj, years) {
     var targetYear = dateObj.year - years;
     var maxDay = daysInMonth(targetYear, dateObj.month);
@@ -1077,6 +1197,7 @@
     calculateAgeDifference: calculateAgeDifference,
     calculateBirthYear: calculateBirthYear,
     buildBirthYearTable: buildBirthYearTable,
+    calculateAgeIfBornIn: calculateAgeIfBornIn,
     checkExamEligibility: checkExamEligibility,
     calculatePetAge: calculatePetAge,
     stepTallyCounter: stepTallyCounter
