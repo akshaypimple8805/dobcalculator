@@ -272,10 +272,10 @@ SPLIT_PAGES = {
         "nav_key": "nav_birthyear",
         "faq_h2": "Frequently Asked Questions: How Old Am I If I Was Born in YYYY",
         "page_mode": "ifborn",
-        "title": "If I Was Born in YYYY: How Old Am I Today? (1940 to 2026)",
-        "description": "Find out how old am I if I was born in 1972, 1990, 1995, 2000, or 2005. Check your exact age by birth month plus generation, zodiac, Social Security, and RMD retirement milestones.",
+        "title": "If I Was Born in YYYY: How Old Am I & Would I Be Today?",
+        "description": "Find out how old am I or how old would I be if I was born in 1972, 1995, 2000, 2004, or 2005. Check age by birth month, generation, and retirement rules.",
         "h1": "How Old Am I If I Was Born in Any Year?",
-        "subtitle": "Enter any birth year or pick your birth month to see your exact current age, 12-month age breakdown, generation, and retirement milestones.",
+        "subtitle": "Check how old would I be if I was born in any year from 1900 to 2026, with a 12-month age breakdown, generation, and retirement milestones.",
         "howto_h2": "How to Check Your Age If You Were Born in a Specific Year",
         "step1_t": "1. Enter Your Birth Year or Tap a Quick Year",
         "step1_p": "Type any four-digit birth year such as 1972, 1995, or 2005, or tap a popular year pill like Born 1960 or Born 2000.",
@@ -283,7 +283,7 @@ SPLIT_PAGES = {
         "step2_p": "Leave Birth Month on Any Month for both before-birthday and after-birthday ages, or pick January through December for month-specific precision.",
         "step3_t": "3. Review 12-Month Grid & Retirement Milestones",
         "step3_p": "Inspect exact age status for every birth month, Full Retirement Age (FRA), Early Social Security at 62, RMD year, generation, and Chinese Zodiac.",
-        "intro_p": "Searches like how old am i if i was born in 1972, 1990, 2000, or 2005 happen millions of times a year when people check resumes, class reunions, retirement dates, or generational debates. Because calendar dates shift every day of the year, knowing only the birth year always yields two possible exact ages depending on whether this year's birthday has arrived yet. Our interactive If I Was Born hub answers every 1940 to 2025 birth year in one clean dashboard alongside a 12-month breakdown and official retirement rules.",
+        "intro_p": "Searches like how old am i if i was born in 1972, 1990, 2000, or 2005, as well as how old would i be if i was born in 1985, 1997, or 2007 right now, happen millions of times a year when people check resumes, class reunions, hypothetical scenarios, or retirement dates. Whether someone searches the exact phrase how old would be if i was born in a specific year or compares two possible birthdays, knowing only the year always yields two ages depending on whether this year's birthday has passed. Our interactive If I Was Born hub answers every 1940 to 2025 birth year in one clean dashboard alongside a 12-month breakdown and official retirement rules.",
         "sections": [
             {
                 "h2": "Popular Birth Years: Current Age Today, Generation, and Zodiac",
@@ -308,10 +308,10 @@ SPLIT_PAGES = {
                 }
             },
             {
-                "h2": "Why If I Was Born in a Year Always Has Two Possible Ages",
+                "h2": "How Old Would I Be If I Was Born in a Past, Leap, or Future Reference Year?",
                 "paragraphs": [
                     "Two people born in the same calendar year rarely share the same chronological age for the entire year. Unless you were born on January 1 or the calendar currently sits on December 31, everyone born in a given year has either already celebrated their birthday this year or still has it ahead.",
-                    "For example, if I was born in 1972, I am 54 years old today only if my birthday falls on or before today's date in 2026. Someone born later in 1972 remains 53 years old until their birth month and day arrive. Selecting a Birth Month above narrows that window immediately, and switching to our main DOB Calculator on the home studio pinpoints exact years, months, days, and live ticking seconds."
+                    "People also use how old would i be if i was born queries hypothetically when reading history, writing stories, or checking what age they would be today if born in 1985, 1997, 2003, or the 2004 leap year. Adjust the Check Age In Year field above from 2026 to any past or future year to test hypothetical ages instantly, or choose a Birth Month to narrow down before-birthday and after-birthday ages."
                 ]
             },
             {
@@ -333,7 +333,7 @@ SPLIT_PAGES = {
         "faqs": [
             ("How old am I if I was born in 1972?", "In 2026, anyone born in 1972 is 54 years old if their birthday has already passed this year, or 53 years old if their birthday is later in 2026."),
             ("How old am I if I was born in 2000?", "In 2026, people born in 2000 are 26 years old after their birthday or 25 years old before it. 2000 was also a leap year."),
-            ("How old am I if I was born in 2005?", "In 2026, someone born in 2005 turns 21 years old, making them 21 after their birthday or 20 before it."),
+            ("How old would I be if I was born in 2004, 2005, or 2007 right now?", "In 2026, anyone born in 2004 (a leap year) is 21 or 22 years old, someone born in 2005 is 20 or 21 years old, and someone born in 2007 is 18 or 19 years old depending on whether their birthday has passed."),
             ("Why does entering only a birth year show two ages?", "Because exact age depends on whether your birth month and day fall before or after today's calendar date."),
             ("How can I narrow down to a single exact age on this page?", "Choose your Birth Month from the dropdown above, or enter your full birth day on the main DOB Calculator for years, months, days, and live seconds."),
             ("What is my Full Retirement Age if I was born in 1960 or later?", "Under US Social Security schedules, anyone born in 1960 or later has a Full Retirement Age (FRA) of 67 years, with early benefits possible starting at 62."),
