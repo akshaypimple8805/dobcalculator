@@ -87,6 +87,7 @@ SPLIT_MODES = {
         "chk-tally-keys", "chk-tally-sound", "btn-tally-undo", "btn-tally-reset",
         "btn-tally-csv", "btn-tally-txt", "mobile-sticky-bar", "toast",
     ]),
+    "age-in-months-days-seconds": ("studio", HOME_REQUIRED_IDS),
 }
 
 LEGAL_SLUGS = {"about", "contact", "privacy-policy", "disclaimer", "terms"}
@@ -107,6 +108,9 @@ REQUIRED_USER_PHRASES = (
     "how old am i now",
     "how old am i if i was born",
     "age finder",
+    "my age in months",
+    "my age in days",
+    "my age in seconds",
 )
 
 I18N_REQUIRED_KEYS = (

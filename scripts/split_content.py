@@ -525,5 +525,69 @@ SPLIT_PAGES = {
             ("What if I click +1 by mistake?", "Click Undo or press Z to restore the previous count immediately without losing your tally."),
             ("Is any count data uploaded to a server?", "No. All tallies and exports remain 100% private inside your local browser.")
         ]
+    },
+    "age-in-months-days-seconds": {
+        "slug": "age-in-months-days-seconds",
+        "nav_key": "nav_home",
+        "faq_h2": "Frequently Asked Questions: My Age in Months, Days & Seconds",
+        "page_mode": "studio",
+        "title": "Age in Months, Days & Seconds Calculator: Exact Live Life Counter",
+        "description": "Calculate my age in months, my age in days, and live ticking my age in seconds from any birth date. Find 10,000-day and 1 billion seconds milestones instantly.",
+        "h1": "My Age in Months, Days & Live Ticking Seconds",
+        "subtitle": "Convert your date of birth to exact my age in months, my age in days, total hours, and real-time ticking my age in seconds.",
+        "howto_h2": "How to Calculate Your Age in Months, Days, and Seconds",
+        "step1_t": "1. Enter Date of Birth",
+        "step1_p": "Type your birth date in DD/MM/YYYY, YYYY-MM-DD, or MM/DD/YYYY format, pick it on the calendar, or click a quick year preset.",
+        "step2_t": "2. Add Optional Birth Time",
+        "step2_p": "Leave Birth Time blank to start at midnight, or enter your exact birth minute so my age in seconds matches down to the clock.",
+        "step3_t": "3. View Months, Days & Live Seconds",
+        "step3_p": "Inspect the live Timeline & Units panel for exact total months, total weeks, total days, total minutes, and real-time seconds.",
+        "intro_p": "Standard birthday candles only tell you how many calendar years you have completed, hiding the finer milestones happening in between. Whether you want to answer how old am i right now as my age in months for pediatric or wellness tracking, check my age in days ahead of a 10,000-day or 15,000-day anniversary, or watch my age in seconds tick upward toward 1 billion seconds old, DOBCalculator computes every time unit simultaneously inside your browser with exact Gregorian leap-year math.",
+        "sections": [
+            {
+                "h2": "How Exact Total Months Calculation Handles Unequal Month Lengths",
+                "paragraphs": [
+                    "People checking my age in months often multiply years by 12 and add extra months, which gives completed whole months accurately only if remainder days are respected cleanly. Our calculator computes exact completed calendar months between your birth date and target date while tracking leftover calendar days separately.",
+                    "Because calendar months span 28, 29, 30, or 31 days depending on the month and leap year, borrowing from the true preceding month avoids the 1-to-2 day rounding drift common in tools that divide elapsed days by 30.4375."
+                ]
+            },
+            {
+                "h2": "Calculating My Age in Days Across Leap Years and Centuries",
+                "paragraphs": [
+                    "Finding exact my age in days requires counting every 365-day common year and every 366-day leap year separating your birth date from today. Simply multiplying calendar years by 365 undercounts by roughly 5 days every 20 years, and dividing by 365.25 miscounts around century years such as 1900 (not a leap year) versus 2000 (a leap year).",
+                    "By converting both birth date and target date into exact UTC calendar timestamps, our engine counts every intervening February 29 faithfully. You can also jump to the Birthday & Zodiac tab inside the studio to see exact future calendar dates when you cross 10,000 days, 15,000 days, and 20,000 days old."
+                ],
+                "table": {
+                    "headers": ["Life Unit Milestone", "Approximate Calendar Age", "Exact Formula Basis", "Popular Celebration Use"],
+                    "rows": [
+                        ["100 Months Old", "8 years, 4 months", "Exact completed Gregorian months", "Childhood decimal-month milestone"],
+                        ["500 Months Old", "41 years, 8 months", "41 x 12 + 8 completed months", "Mid-life month anniversary"],
+                        ["10,000 Days Old", "27 years, 4 months, 16 days", "Birth UTC midnight + 10,000 days", "Most popular day-count milestone"],
+                        ["15,000 Days Old", "41 years, 0 months, 25 days", "Birth UTC midnight + 15,000 days", "40s day-count milestone"],
+                        ["20,000 Days Old", "54 years, 9 months, 3 days", "Birth UTC midnight + 20,000 days", "Half-century+ celebration"],
+                        ["1 Billion Seconds Old", "31 years, 8 months, 8 days", "1,000,000,000 / 86,400 = 11,574.07 days", "Science & geek birthday milestone"]
+                    ]
+                }
+            },
+            {
+                "h2": "Watching My Age in Seconds Tick Live in Real Time",
+                "paragraphs": [
+                    "Each standard solar day contains exactly 86,400 seconds (24 hours x 60 minutes x 60 seconds). When you enter your date of birth, the live counter updates every 1,000 milliseconds to display exact elapsed years, months, days, hours, minutes, and total my age in seconds.",
+                    "If you know the exact hour and minute listed on your birth certificate, typing that value into the optional Birth Time box shifts the seconds calculation from 00:00 midnight to your true birth minute. One billion seconds equals roughly 11,574 days and 1.77 hours, landing near age 31 years and 8 months, while two billion seconds arrives around age 63 years and 5 months.",
+                    "Comparing these fine-grained units side by side transforms ordinary dates into memorable celebrations. A newborn infant hits 1,000 hours at just 41 days and 16 hours old, reaches 1,000,000 minutes shortly before their second birthday at roughly 1 year and 11 months, and crosses 100,000 hours around age 11 years and 5 months. Adults approaching 31 years and 8 months regularly check my age in seconds to host a one-billion-second party on the exact target afternoon.",
+                    "Because our studio calculates everything strictly inside your local browser tab using your device clock, you can copy your full months, weeks, days, hours, minutes, and seconds breakdown or generate a shareable PNG age card in one tap without uploading personal birth dates to any external server."
+                ]
+            }
+        ],
+        "faqs": [
+            ("How do I calculate my age in months accurately?", "Enter your date of birth above and open the Timeline & Units tab. Total Months counts exact completed Gregorian calendar months plus your current fractional month position."),
+            ("How is my age in days calculated across leap years?", "Every 366-day leap year containing February 29 between your birth date and today is counted day by day using UTC calendar math, avoiding average 365.25 rounding drift."),
+            ("How accurate is the live my age in seconds counter?", "When Birth Time is blank, seconds count from local midnight (00:00) of your birth date. Enter your exact Birth Time to calculate elapsed seconds down to the minute."),
+            ("When do I turn 10,000 days old?", "You reach 10,000 days old roughly around age 27 years, 4 months, and 15 to 17 days depending on how many leap years occurred since your birth. Open the Birthday & Zodiac tab above to see your exact date."),
+            ("How old are you at 1 billion seconds?", "One billion (1,000,000,000) seconds equals 11,574.07 days, or about 31 years, 8 months, and 8 days."),
+            ("Can I find my age in weeks, hours, and minutes too?", "Yes. Alongside months, days, and seconds, the Timeline & Units grid shows exact total weeks, total hours, and total minutes."),
+            ("Can I check my age in days on a past or future target date?", "Yes. Change the Age as on Date field from Today to any past or future date to calculate exact elapsed days and months up to that day."),
+            ("Is my date of birth stored on any server when counting seconds?", "No. The live ticking timer, unit conversions, and PNG card export run 100% locally in your browser.")
+        ]
     }
 }

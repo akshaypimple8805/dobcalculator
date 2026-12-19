@@ -855,6 +855,10 @@ def if_born_card_html(code, t):
       <a class="split-card" href="/if-i-was-born/">
         <div><h3>If I Was Born in YYYY</h3><p>Check how old you are today for any birth year, month, generation, or retirement milestone.</p></div>
         <span class="split-card-cta">{esc(t['card_open'])} &rarr;</span>
+      </a>
+      <a class="split-card" href="/age-in-months-days-seconds/">
+        <div><h3>Age in Months, Days &amp; Seconds</h3><p>Convert any birth date to see my age in months, my age in days, and live ticking my age in seconds.</p></div>
+        <span class="split-card-cta">{esc(t['card_open'])} &rarr;</span>
       </a>"""
 
 
@@ -1264,6 +1268,7 @@ def render_root_infra(urls):
 - [Birthday Countdown]({BASE}/birthday-countdown/): 1-second live countdown, half birthday, 10,000-day and 1B-second milestones, and 10-year weekday schedule.
 - [Birth Year Calculator]({BASE}/birth-year-calculator/): Reverse age-to-birth-year lookup with interactive 1940 to 2025 birth year table.
 - [How Old Am I If I Was Born in YYYY?]({BASE}/if-i-was-born/): Instant birth-year-to-age lookup with month-by-month status and SSA/Medicare/RMD retirement milestones.
+- [Age in Months, Days & Seconds Calculator]({BASE}/age-in-months-days-seconds/): Live breakdown for my age in months, my age in days, my age in seconds, 10,000-day anniversaries, and 1 billion seconds.
 - [Exam Age Calculator]({BASE}/exam-age-calculator/): Cutoff eligibility checker for Jan 1, Jul 1, and Aug 1 with UPSC, SSC, and NDA presets.
 - [Pet Age Calculator]({BASE}/pet-age-calculator/): Weight-adjusted dog and cat human-years converter using AVMA/AAHA veterinary curves.
 - [Number Counter]({BASE}/number-counter/): Multi-counter tally clicker with +1/-1/+5, Spacebar shortcuts, goal bar, optional WebAudio click, and CSV/TXT export.
